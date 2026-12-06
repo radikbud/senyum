@@ -1,639 +1,548 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senyum Dental - Praktek Dokter Gigi - Umum & Spesialis</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bugusu — Jasa Pembuatan Landing Page Booking System Klinik</title>
+  <meta name="description" content="Jasa pembuatan landing page booking system untuk klinik dan layanan kesehatan terintegrasi WhatsApp admin klinik." />
 
-    <!-- META TAGS OPEN GRAPH UNTUK WHATSAPP / SOSIAL MEDIA -->
-    <meta name="description" content="Praktek Dokter Gigi - Umum & Spesialis di berbagai cabang strategis Jabodetabek.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://senyumdental.id/">
-    <meta property="og:title" content="Senyum Dental - Praktek Dokter Gigi - Umum & Spesialis">
-    <meta property="og:description" content="Praktek Dokter Gigi - Umum & Spesialis dengan pelayanan 4 Pilar Utama: Nyaman, Profesional, Personal, dan Terjangkau.">
-    <meta property="og:image" content="https://senyumdental.id/1amsterdamdepan.jpg">
+  <!-- Google tag (gtag.js) - Google Ads AW-18610689427 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18610689427"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18610689427');
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased relative">
+    function trackWaConversion(customMessage) {
+      var phone = '6282261742202';
+      var clinicName = document.getElementById('clinicName') ? document.getElementById('clinicName').value.trim() : '';
+      var serviceType = document.getElementById('serviceType') ? document.getElementById('serviceType').value.trim() : '';
+      var issueNote = document.getElementById('issueNote') ? document.getElementById('issueNote').value.trim() : '';
 
-    <!-- Top Bar -->
-    <div class="bg-slate-900 text-slate-300 text-xs py-2 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-2 leading-tight">
-                <span class="text-[11px] sm:text-xs font-semibold text-slate-200">
-                    <i class="fa-regular fa-clock text-cyan-400 mr-1"></i> Buka Setiap Hari
-                </span>
-                <span class="text-[10px] sm:text-xs text-slate-400 sm:text-slate-300">
-                    09.00 - 21.00 WIB
-                </span>
-            </div>
-            <span class="hidden md:inline text-slate-700">|</span>
-            <a href="#cabang" class="text-cyan-400 hover:text-cyan-300 font-medium hidden md:inline">
-                Senyum dental selalu di dekat pelanggan →
-            </a>
-            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-1 text-right leading-tight">
-                <span class="text-[11px] sm:text-xs font-bold text-amber-400">
-                    <i class="fa-solid fa-star mr-0.5"></i> 4.9/5.0 Rating
-                </span>
-                <span class="text-[10px] sm:text-xs text-slate-400 sm:text-slate-300">
-                    Google Review
-                </span>
-            </div>
-        </div>
-    </div>
+      var messageParts = ['Halo, saya ingin konsultasi landing page booking klinik.'];
+      if (customMessage) {
+        messageParts = [customMessage];
+      }
+      if (clinicName) {
+        messageParts.push('Nama Klinik: ' + clinicName);
+      }
+      if (serviceType) {
+        messageParts.push('Layanan Utama: ' + serviceType);
+      }
+      if (issueNote) {
+        messageParts.push('Kendala Reservasi: ' + issueNote);
+      }
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 sm:gap-3">
-                <img src="logo-removebg-preview.png" alt="Logo Senyum Dental" class="h-10 sm:h-12 w-auto object-contain shrink-0" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/logo-removebg-preview.png'">
-                <div>
-                    <span class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight block leading-none">SENYUM <span class="text-cyan-600">Dental</span></span>
-                    <span class="text-[9px] sm:text-[10px] font-semibold text-slate-500 tracking-tight block mt-1 whitespace-nowrap">Praktek Dokter Gigi - Umum & Spesialis</span>
-                </div>
-            </a>
-            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-600">
-                <a href="#reservasi" class="hover:text-cyan-600 transition-colors">Reservasi Online</a>
-                <a href="#fasilitas" class="hover:text-cyan-600 transition-colors">Galeri Fasilitas</a>
-                <a href="#artis" class="hover:text-cyan-600 transition-colors">Public Figure</a>
-                <a href="#cabang" class="hover:text-cyan-600 transition-colors">Jaringan Klinik</a>
-            </nav>
-            <div>
-                <a href="#reservasi" class="bg-cyan-600 hover:bg-cyan-700 text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-md shadow-cyan-600/20 transition-all inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-calendar-check"></i> Reservasi Cepat
-                </a>
-            </div>
-        </div>
-    </header>
+      var finalUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(messageParts.join('\n'));
 
-    <!-- Hero Section -->
-    <section class="py-16 md:py-24 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-solid fa-shield-halved"></i> Praktek Dokter Gigi Modern & Terpercaya
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
-                        Senyum Sehat & Memukau untuk <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">Keluarga Anda</span>
-                    </h1>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                        Praktek dokter gigi profesional dengan pelayanan mengusung 4 Pilar Utama: <strong>Nyaman, Profesional, Personal, dan Terjangkau</strong> di berbagai cabang strategis Jabodetabek.
-                    </p>
-                    <div class="flex flex-wrap gap-4 pt-2">
-                        <a href="#reservasi" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-7 py-3.5 rounded-full shadow-lg shadow-cyan-500/30 transition-all inline-flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-plus"></i> Reservasi Online Sekarang
-                        </a>
-                        <a href="#cabang" class="border border-slate-600 hover:border-slate-400 text-white font-semibold px-7 py-3.5 rounded-full transition-all inline-flex items-center gap-2">
-                            <i class="fa-solid fa-hospital"></i> Lihat Jaringan Klinik Kami
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Banner Header -->
-                <div class="relative overflow-hidden rounded-3xl shadow-2xl border border-white/10 group">
-                    <img src="konsultasi-personal.jpeg" alt="Ruang Perawatan & Konsultasi Senyum Dental" class="w-full h-80 sm:h-96 object-cover" onerror="this.src='konsultasi-personal.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-6">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-semibold pt-2 border-t border-white/20">
-                            <div class="bg-white/10 backdrop-blur-sm py-1.5 rounded-lg">✨ Nyaman</div>
-                            <div class="bg-white/10 backdrop-blur-sm py-1.5 rounded-lg">👨‍⚕️ Profesional</div>
-                            <div class="bg-white/10 backdrop-blur-sm py-1.5 rounded-lg">🤝 Personal</div>
-                            <div class="bg-white/10 backdrop-blur-sm py-1.5 rounded-lg">🏷️ Terjangkau</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION FORMULIR RESERVASI ONLINE -->
-    <section id="reservasi" class="py-12 bg-cyan-900/10 border-b border-cyan-100 -mt-6 relative z-20">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200">
-                <div class="text-center max-w-xl mx-auto mb-8">
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-700 uppercase bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">
-                        <i class="fa-solid fa-bolt"></i> Booking Tanpa Ribet
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Reservasi Online</h2>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-1">Pilih cabang, jenis perawatan, tanggal, dan jam lalu langsung terhubung ke WhatsApp.</p>
-                </div>
-
-                <form id="booking-form" onsubmit="handleBooking(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        
-                        <!-- 1. Custom Dropdown Cabang Klinik (Memakai Angka 1-7) -->
-                        <div class="relative">
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1"><i class="fa-solid fa-hospital text-cyan-600 mr-1"></i> Pilih Cabang Klinik</label>
-                            <input type="hidden" id="book-branch" value="">
-                            <button type="button" id="btn-branch" onclick="toggleDropdown('dropdown-branch')" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 flex justify-between items-center text-left focus:outline-none focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600">
-                                <span id="label-branch" class="text-slate-400">-- Pilih Lokasi Cabang --</span>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
-                            </button>
-                            <div id="dropdown-branch" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
-                                <div onclick="selectOption('branch', 'Senyum Dental Concordia|6281297131640|Halo Admin Senyum Dental Concordia', '1. Senyum Dental Concordia')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">1. Senyum Dental Concordia</div>
-                                <div onclick="selectOption('branch', 'Senyum Dental Boulevard|6281297131604|Halo Admin Senyum Dental Boulevard', '2. Senyum Dental Boulevard')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">2. Senyum Dental Boulevard</div>
-                                <div onclick="selectOption('branch', 'Senyum Dental Citragran|6281314629790|Halo Admin Senyum Dental Citragran', '3. Senyum Dental Citragran')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">3. Senyum Dental Citragran</div>
-                                <div onclick="selectOption('branch', 'Senyum Dental Legenda|628138896913|Halo Admin Senyum Dental Legenda', '4. Senyum Dental Legenda')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">4. Senyum Dental Legenda</div>
-                                <div onclick="selectOption('branch', 'Senyum Dental Country|6281281826781|Halo Admin Senyum Dental Country', '5. Senyum Dental Country')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">5. Senyum Dental Country</div>
-                                <div onclick="selectOption('branch', 'Estetika Dental ( Esdent )|6282298821415|Halo Admin Estetika Dental', '6. Estetika Dental ( Esdent )')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">6. Estetika Dental ( Esdent )</div>
-                                <div onclick="selectOption('branch', 'Sahabat Dental ( Sadent )|6282213162085|Halo Admin Sahabat Dental', '7. Sahabat Dental ( Sadent )')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer">7. Sahabat Dental ( Sadent )</div>
-                            </div>
-                        </div>
-
-                        <!-- 2. Custom Dropdown Jenis Perawatan -->
-                        <div class="relative">
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1"><i class="fa-solid fa-tooth text-cyan-600 mr-1"></i> Jenis Perawatan</label>
-                            <input type="hidden" id="book-service" value="Pemeriksaan & Konsultasi Gigi">
-                            <button type="button" id="btn-service" onclick="toggleDropdown('dropdown-service')" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 flex justify-between items-center text-left focus:outline-none focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600">
-                                <span id="label-service">Pemeriksaan & Konsultasi Gigi</span>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
-                            </button>
-                            <div id="dropdown-service" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto py-1">
-                                <div onclick="selectOption('service', 'Pemeriksaan & Konsultasi Gigi', 'Pemeriksaan & Konsultasi Gigi')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Pemeriksaan & Konsultasi Gigi</div>
-                                <div onclick="selectOption('service', 'Scaling / Pembersihan Karang Gigi', 'Scaling / Pembersihan Karang Gigi')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Scaling / Pembersihan Karang Gigi</div>
-                                <div onclick="selectOption('service', 'Tambal Gigi / Estetika', 'Tambal Gigi / Estetika')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Tambal Gigi / Estetika</div>
-                                <div onclick="selectOption('service', 'Perawatan Saluran Akar', 'Perawatan Saluran Akar')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Perawatan Saluran Akar</div>
-                                <div onclick="selectOption('service', 'Gigi Tiruan / Gigi Palsu', 'Gigi Tiruan (Gigi Palsu)')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Gigi Tiruan (Gigi Palsu)</div>
-                                <div onclick="selectOption('service', 'Cabut Gigi / Bedah Mulut', 'Cabut Gigi / Bedah Mulut')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Cabut Gigi / Bedah Mulut</div>
-                                <div onclick="selectOption('service', 'Behel / Ortodonti', 'Pemasangan Behel / Perawatan Rutin')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Pemasangan Behel / Perawatan Rutin</div>
-                                <div onclick="selectOption('service', 'Bleaching / Pemutihan Gigi', 'Bleaching (Pemutihan Gigi)')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Bleaching (Pemutihan Gigi)</div>
-                                <div onclick="selectOption('service', 'Perawatan Gigi Anak', 'Perawatan Gigi Anak')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer">Perawatan Gigi Anak</div>
-                            </div>
-                        </div>
-
-                        <!-- 3. Tanggal (Otomatis Terisi Hari Ini di HP & Laptop) -->
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1"><i class="fa-regular fa-calendar text-cyan-600 mr-1"></i> Rencana Tanggal</label>
-                            <input type="date" id="book-date" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600">
-                        </div>
-
-                        <!-- 4. Custom Dropdown Jam Kunjungan -->
-                        <div class="relative">
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1"><i class="fa-regular fa-clock text-cyan-600 mr-1"></i> Jam Kunjungan</label>
-                            <input type="hidden" id="book-time" value="Pagi (09.00 - 12.00 WIB)">
-                            <button type="button" id="btn-time" onclick="toggleDropdown('dropdown-time')" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 flex justify-between items-center text-left focus:outline-none focus:border-cyan-600 focus:ring-1 focus:ring-cyan-600">
-                                <span id="label-time">Sesi Pagi (09.00 - 12.00 WIB)</span>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400"></i>
-                            </button>
-                            <div id="dropdown-time" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 py-1">
-                                <div onclick="selectOption('time', 'Pagi (09.00 - 12.00 WIB)', 'Sesi Pagi (09.00 - 12.00 WIB)')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Sesi Pagi (09.00 - 12.00 WIB)</div>
-                                <div onclick="selectOption('time', 'Siang (13.00 - 16.00 WIB)', 'Sesi Siang (13.00 - 16.00 WIB)')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer border-b border-slate-100">Sesi Siang (13.00 - 16.00 WIB)</div>
-                                <div onclick="selectOption('time', 'Sore / Malam (16.00 - 20.00 WIB)', 'Sesi Sore / Malam (16.00 - 20.00 WIB)')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-cyan-50 hover:text-cyan-700 cursor-pointer">Sesi Sore / Malam (16.00 - 20.00 WIB)</div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="pt-3">
-                        <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-sm py-4 px-6 rounded-xl shadow-lg shadow-cyan-600/30 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Jadwal ke WhatsApp Klinik
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION GALERI FASILITAS KLINIK -->
-    <section id="fasilitas" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-cyan-600 tracking-widest uppercase">Standar Pelayanan</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Galeri Fasilitas & Kenyamanan Klinik</h2>
-                <p class="text-slate-600 text-sm mt-2">Menghadirkan ruangan konsultasi yang nyaman, sterilisasi ketat, serta suasana klinik yang bersih.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="ruang-konsultasi.jpeg" alt="Ruang Konsultasi Nyaman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/ruang-konsultasi.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-comments mr-1"></i> Ruang Konsultasi</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Ruang Diskusi & Pemeriksaan Privat</h4>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="galeri-dental-merah.jpeg" alt="Ruang Tindakan Dental Unit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/galeri-dental-merah.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-chair mr-1"></i> Ruang Tindakan</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Dental Unit Ergonomis & Nyaman</h4>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="galeri-sterilisasi.jpeg" alt="Medical Sterilizer Alat Kesehatan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/galeri-sterilisasi.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-shield-halved mr-1"></i> Sterilisasi Alat</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Standar Higienis Kemenkes RI</h4>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="galeri-sofa.jpeg" alt="Ruang Tunggu Nyaman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/galeri-sofa.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-couch mr-1"></i> Ruang Tunggu Utama</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Suasana Nyaman Tanpa Cemas</h4>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="galeri-kids.jpeg" alt="Area Bermain Anak Kids Corner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/galeri-kids.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-child-reaching mr-1"></i> Kids Corner</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Ramah Anak & Keluarga</h4>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-2xl overflow-hidden shadow-md border border-slate-200 h-72">
-                    <img src="galeri-outdoor.jpeg" alt="Taman Teras Outdoor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/galeri-outdoor.jpeg'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-tree mr-1"></i> Area Outdoor</span>
-                        <h4 class="text-sm font-semibold mt-0.5">Suasana Asri & Rileks</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION PUBLIC FIGURE / ARTIS -->
-    <section id="artis" class="py-20 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-cyan-600 tracking-widest uppercase">Kepercayaan Publik</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Public Figure & Tokoh yang Mempercayakan Senyumnya</h2>
-                <p class="text-slate-600 text-sm mt-2">Kebanggaan kami bisa melayani para figur publik dan keluarga Indonesia dengan kualitas perawatan terbaik.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 1. Meriam Bellina -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-lg transition-all duration-300">
-                    <div class="w-full h-64 sm:h-72 overflow-hidden relative bg-slate-200">
-                        <img src="9meriambellina.jpeg" alt="Meriam Bellina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/logo-removebg-preview.png'">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between">
-                        <div>
-                            <span class="inline-block text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-full uppercase tracking-wider mb-2 border border-cyan-200">Senior Artis / Legendaris</span>
-                            <h3 class="text-lg font-extrabold text-slate-900">Meriam Bellina</h3>
-                            <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-tooth text-cyan-600 mr-1.5"></i> Perawatan gigi keluarga & estetika senyum</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Faby Marcelia -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-lg transition-all duration-300">
-                    <div class="w-full h-64 sm:h-72 overflow-hidden relative bg-slate-200">
-                        <img src="6FabyMarcelia.JPG" alt="Faby Marcelia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/logo-removebg-preview.png'">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between">
-                        <div>
-                            <span class="inline-block text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-full uppercase tracking-wider mb-2 border border-cyan-200">Artis & Selebriti</span>
-                            <h3 class="text-lg font-extrabold text-slate-900">Faby Marcelia</h3>
-                            <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-tooth text-cyan-600 mr-1.5"></i> Perawatan rutin & estetika gigi</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Livy Andriany -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-200 flex flex-col group hover:shadow-lg transition-all duration-300">
-                    <div class="w-full h-64 sm:h-72 overflow-hidden relative bg-slate-200">
-                        <img src="8LivyAndriany.JPG" alt="Livy Andriany" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/logo-removebg-preview.png'">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between">
-                        <div>
-                            <span class="inline-block text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-full uppercase tracking-wider mb-2 border border-cyan-200">Artis & Publik Figur</span>
-                            <h3 class="text-lg font-extrabold text-slate-900">Livy Andriany</h3>
-                            <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-tooth text-cyan-600 mr-1.5"></i> Kenyamanan & hasil memuaskan</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Jaringan Klinik & Kotak Kritik/Saran + Kotak Instagram (Sejajar dalam Grid) -->
-    <section id="cabang" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-cyan-600 tracking-widest uppercase">Jaringan Klinik</span>
-                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Senyum dental selalu di dekat pelanggan</h2>
-                <p class="text-slate-600 text-sm mt-2">Temukan lokasi klinik terdekat Anda dan klik tombol untuk petunjuk arah atau reservasi langsung.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 1. Concordia -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="concordia-neonbox-terbaru.jpeg" alt="Concordia" class="w-full h-full object-cover" onerror="this.src='concordia-neonbox-terbaru.jpg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Kota Wisata</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">1. Senyum Dental Concordia</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> Ruko Concordia Blok SRB No. 18, Kota Wisata</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.google.com/?q=Senyum+Dental+Concordia" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6281297131640?text=Halo%20Admin%20Senyum%20Dental%20Concordia,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 2. Boulevard -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="1amsterdamdepan.jpg" alt="Amsterdam Boulevard" class="w-full h-full object-cover" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/1amsterdamdepan.jpg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Kota Wisata</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">2. Senyum Dental Boulevard</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> Jl. Pesona Amsterdam Raya No.8 Blok i1</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.google.com/?q=Senyum+Dental+Boulevard" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6281297131604?text=Halo%20Admin%20Senyum%20Dental%20Boulevard,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 3. Citragran -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="3CITRAGRANDEPAN.JPG" alt="CitraGran" class="w-full h-full object-cover" onerror="this.src='3CITRAGRANDEPAN.jpg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">CitraGran</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">3. Senyum Dental Citragran</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> The Meadows Boulevard, Blok L No. 16</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.google.com/?q=Senyum+Dental+CitraGran" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6281314629790?text=Halo%20Admin%20Senyum%20Dental%20Citragran,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 4. Legenda -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="legenda-wisata-depan.jpeg" alt="Legenda Wisata" class="w-full h-full object-cover" onerror="this.src='legenda-wisata-depan.jpg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Legenda Wisata</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">4. Senyum Dental Legenda</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> Ruko Acropolis Blok C9 No. 7</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.google.com/?q=Senyum+Dental+Legenda+Wisata" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/628138896913?text=Halo%20Admin%20Senyum%20Dental%20Legenda,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 5. Country -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="country-ruang-tunggu.jpeg" alt="Cibubur Country" class="w-full h-full object-cover" onerror="this.src='country-ruang-tunggu.jpg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Cibubur Country</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">5. Senyum Dental Country</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> Ruko Cibubur Country (Blok RBOG No. 6 / RBOF No. 8)</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.google.com/?q=Senyum+Dental+Cibubur+Country" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6281281826781?text=Halo%20Admin%20Senyum%20Dental%20Country,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 6. Estetika Dental ( Esdent ) - Titik Peta Presisi Sesuai Gambar -->
-                <div class="border-2 border-cyan-500 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm relative">
-                    <span class="absolute top-3 right-3 bg-teal-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase z-10">Cabang Baru</span>
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="estetika-dental.jpeg" alt="Estetika Dental" class="w-full h-full object-cover" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/estetika-dental.jpeg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Kota Wisata</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">6. Estetika Dental ( Esdent )</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> No.16 Blok i1, Jl. Pesona Amsterdam Jl. Raya Kota Wisata</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-cyan-200 flex items-center justify-between">
-                        <a href="https://share.google/fROWCwpkSmosuhY86" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6282298821415?text=Halo%20Admin%20Estetika%20Dental,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 7. Sahabat Dental ( Sadent ) - Titik Peta Presisi Sesuai Gambar -->
-                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="h-48 relative overflow-hidden">
-                            <img src="sahabat-dental-ruangan.jpeg" alt="Sahabat Dental" class="w-full h-full object-cover" onerror="this.src='https://raw.githubusercontent.com/radikbud/senyum/main/sahabat-dental-ruangan.jpeg'">
-                            <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Gn. Putri</span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-lg font-bold text-slate-900">7. Sahabat Dental ( Sadent )</h3>
-                            <p class="text-xs text-slate-600 mt-2"><i class="fa-solid fa-location-dot text-cyan-600 mr-1.5"></i> Ruko Fortuna, No.8 blok C 1, Jl. Griya Bukit Jaya</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                        <a href="https://maps.app.goo.gl/SahabatDental" target="_blank" class="text-xs font-bold text-slate-700 hover:text-cyan-600"><i class="fa-solid fa-map-location-dot mr-1"></i> Maps</a>
-                        <a href="https://wa.me/6282213162085?text=Halo%20Admin%20Sahabat%20Dental,%20saya%20ingin%20reservasi" target="_blank" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp</a>
-                    </div>
-                </div>
-
-                <!-- 8. Kotak Kritik & Saran (Terkoneksi ke nomor 62881011144030) -->
-                <div class="border border-cyan-300 rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-950 to-slate-900 text-white flex flex-col justify-between shadow-lg p-6">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 uppercase bg-cyan-900/60 px-2.5 py-1 rounded-full border border-cyan-500/30 mb-4">
-                            <i class="fa-solid fa-comments"></i> Suara Anda Berharga
-                        </div>
-                        <h3 class="text-lg font-extrabold text-white">Kritik & Saran</h3>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                            Punya masukan, saran, atau kendala selama perawatan? Sampaikan langsung kepada manajemen kami.
-                        </p>
-                    </div>
-                    <div class="pt-6">
-                        <a href="https://wa.me/62881011144030?text=Halo%20Manajemen%20Senyum%20Dental,%20saya%20ingin%20memberikan%20kritik%20dan%20saran:" target="_blank" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim Kritik & Saran via WA
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 9. Kotak Instagram @senyumdental -->
-                <div class="border border-pink-500/30 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white flex flex-col justify-between shadow-lg p-6">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-300 uppercase bg-pink-950/60 px-2.5 py-1 rounded-full border border-pink-500/30 mb-4">
-                            <i class="fa-brands fa-instagram"></i> Sosial Media Resmi
-                        </div>
-                        <h3 class="text-lg font-extrabold text-white">Instagram @senyumdental</h3>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                            Follow akun Instagram kami untuk melihat tips kesehatan gigi, galeri senyum pasien, dan update promo menarik setiap hari.
-                        </p>
-                    </div>
-                    <div class="pt-6">
-                        <a href="https://instagram.com/senyumdental" target="_blank" class="w-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-instagram text-base"></i> Follow IG @senyumdental
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-white py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-            <div>
-                <span class="text-xl font-extrabold tracking-tight">SENYUM <span class="text-cyan-400">Dental</span></span>
-                <p class="text-xs text-slate-400 mt-1">Praktek Dokter Gigi - Umum & Spesialis melayani dengan sepenuh hati.</p>
-            </div>
-            <p class="text-xs text-slate-500">&copy; 2026 Senyum Dental Indonesia. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- POP-UP REVIEW BINTANG 5 DINAMIS -->
-    <div id="review-popup" class="fixed bottom-5 left-5 z-50 bg-white border border-slate-200 shadow-2xl rounded-2xl p-4 max-w-xs flex items-center gap-3.5 transition-all duration-700 opacity-0 translate-y-10 pointer-events-none">
-        <div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center font-bold text-base shrink-0" id="popup-avatar">R</div>
-        <div>
-            <div class="flex text-amber-400 text-xs">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-xs text-slate-800 font-semibold leading-tight mt-0.5" id="popup-text">Kak Rina baru saja memberi bintang 5 di Senyum Dental Concordia.</p>
-        </div>
-    </div>
-
-    <!-- SCRIPT JAVASCRIPT -->
-    <script>
-        // Logika Pengontrol Custom Dropdown UI (Mengeliminasi Modal HP "Selesai")
-        function toggleDropdown(id) {
-            const dropdowns = ['dropdown-branch', 'dropdown-service', 'dropdown-time'];
-            dropdowns.forEach(d => {
-                if (d !== id) document.getElementById(d).classList.add('hidden');
-            });
-            document.getElementById(id).classList.toggle('hidden');
-        }
-
-        function selectOption(type, value, displayLabel) {
-            document.getElementById('book-' + type).value = value;
-            const labelElem = document.getElementById('label-' + type);
-            labelElem.textContent = displayLabel;
-            labelElem.classList.remove('text-slate-400');
-            labelElem.classList.add('text-slate-800');
-            document.getElementById('dropdown-' + type).classList.add('hidden');
-        }
-
-        // Menutup dropdown jika mengklik luar area
-        window.addEventListener('click', function(e) {
-            if (!e.target.closest('#reservasi')) {
-                const dropdowns = ['dropdown-branch', 'dropdown-service', 'dropdown-time'];
-                dropdowns.forEach(d => document.getElementById(d).classList.add('hidden'));
-            }
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18610689427/dHOcCNCUmsQdEJOroqpF',
+          'value': 1.0,
+          'currency': 'IDR'
         });
+      }
 
-        function handleBooking(event) {
-            if (event) event.preventDefault();
+      window.open(finalUrl, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+  </script>
 
-            const branchSelect = document.getElementById('book-branch').value;
-            const service = document.getElementById('book-service').value;
-            const date = document.getElementById('book-date').value;
-            const time = document.getElementById('book-time').value;
+  <style>
+    :root {
+      --bg-dark: #0f5c43;
+      --bg-dark-2: #0a4632;
+      --bg-light: #f6f8f7;
+      --surface: #ffffff;
+      --text-main: #13221c;
+      --text-muted: #52645c;
+      --text-on-dark: #ffffff;
+      --text-on-dark-soft: #d7ece3;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --border: #dce5e0;
+      --radius: 12px;
+      --shadow: 0 12px 30px rgba(15, 92, 67, 0.12);
+    }
 
-            if (!branchSelect) {
-                alert('Silakan pilih cabang klinik terlebih dahulu.');
-                return;
-            }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-            const parts = branchSelect.split('|');
-            const branchName = parts[0];
-            const phoneNumber = parts[1];
-            const greeting = parts[2];
+    html {
+      scroll-behavior: smooth;
+    }
 
-            const message = `${greeting},\n\n` +
-                            `Saya ingin melakukan reservasi online:\n` +
-                            `• Cabang: ${branchName}\n` +
-                            `• Perawatan: ${service}\n` +
-                            `• Tanggal: ${date}\n` +
-                            `• Waktu: ${time}\n\n` +
-                            `Mohon konfirmasi ketersediaannya. Terima kasih!`;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
 
-            const waUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
-            window.location.href = waUrl;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        // Data ulasan merata ke seluruh 7 cabang
-        const reviews = [
-            { name: "Kak Rina", text: "Kak Rina baru saja memberi bintang 5 di Senyum Dental Concordia." },
-            { name: "Pak Budi", text: "Pak Budi baru saja memberi bintang 5 di Senyum Dental Boulevard." },
-            { name: "dino77", text: "dino77 baru saja memberi bintang 5 di Senyum Dental Citragran." },
-            { name: "Bu Sri", text: "Bu Sri baru saja memberi bintang 5 di Senyum Dental Legenda." },
-            { name: "rachel_utk", text: "rachel_utk baru saja memberi bintang 5 di Senyum Dental Country." },
-            { name: "Andi Pratama", text: "Andi Pratama baru saja memberi bintang 5 di Estetika Dental ( Esdent )." },
-            { name: "Siti Rahma", text: "Siti Rahma baru saja memberi bintang 5 di Sahabat Dental ( Sadent )." },
-            { name: "Reza Artamevia", text: "Reza Artamevia baru saja memberi bintang 5 di Senyum Dental Concordia." },
-            { name: "Doni Setiawan", text: "Doni Setiawan baru saja memberi bintang 5 di Senyum Dental Boulevard." },
-            { name: "Maya Lestari", text: "Maya Lestari baru saja memberi bintang 5 di Senyum Dental Citragran." },
-            { name: "Hendra Wijaya", text: "Hendra Wijaya baru saja memberi bintang 5 di Senyum Dental Legenda." },
-            { name: "Dewi Sartika", text: "Dewi Sartika baru saja memberi bintang 5 di Senyum Dental Country." },
-            { name: "Fajar Nugraha", text: "Fajar Nugraha baru saja memberi bintang 5 di Estetika Dental ( Esdent )." },
-            { name: "Putri Anggraini", text: "Putri Anggraini baru saja memberi bintang 5 di Sahabat Dental ( Sadent )." }
-        ];
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        let reviewIndex = 0;
-        function showReviewPopup() {
-            const popup = document.getElementById('review-popup');
-            const avatar = document.getElementById('popup-avatar');
-            const text = document.getElementById('popup-text');
+    /* Topbar */
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
 
-            const current = reviews[reviewIndex];
-            avatar.textContent = current.name.charAt(0).toUpperCase();
-            text.textContent = `${current.text}`;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
 
-            popup.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
-            popup.classList.add('opacity-100', 'translate-y-0');
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
 
-            setTimeout(() => {
-                popup.classList.remove('opacity-100', 'translate-y-0');
-                popup.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
-            }, 4000);
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
 
-            reviewIndex = (reviewIndex + 1) % reviews.length;
-        }
+    .brand-mark span {
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
 
-        // Mengatur tanggal otomatis berjalan presisi di HP & Laptop
-        function initDateInput() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const localISOTime = `${year}-${month}-${day}`;
-            
-            const dateInput = document.getElementById('book-date');
-            if (dateInput) {
-                dateInput.value = localISOTime;
-                dateInput.min = localISOTime;
-            }
-        }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #eef4f1;
+      color: var(--bg-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #d5e2db;
+      transition: background 0.2s ease;
+    }
 
-        window.onload = function() {
-            initDateInput();
-            setTimeout(showReviewPopup, 3000);
-            setInterval(showReviewPopup, 8000);
-        };
-    </script>
+    .nav-pill:hover {
+      background: #e1ede7;
+    }
+
+    /* Hero */
+    section.hero {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: var(--text-on-dark);
+      padding: 64px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-on-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-on-dark-soft);
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--text-on-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-note {
+      font-size: 0.9rem;
+      color: var(--text-on-dark-soft);
+    }
+
+    /* Quick Form Card */
+    .quick-card {
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .quick-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--bg-dark);
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    /* Content Sections */
+    section.block {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--bg-dark);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Pricing / Paket */
+    .paket-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .paket-list {
+      list-style: none;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 1fr));
+      gap: 8px 24px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .paket-list li::before {
+      content: "✓ ";
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+
+    /* Floating WA */
+    .floating-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 92, 67, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-wa:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .paket-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span>bugusu</span>
+      </a>
+      <a href="#paket" class="nav-pill">jasa landing page</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Booking System • Klinik & Layanan Kesehatan • Single-File HTML</span>
+          <h1>Jasa Pembuatan Landing Page Booking System untuk Klinik & Layanan Kesehatan</h1>
+          <p class="hero-lead">
+            Halaman booking sederhana agar calon pasien memilih cabang, layanan, dan jadwal sebelum mengirim pesan ke WhatsApp admin klinik.
+          </p>
+          <div class="cta-row">
+            <a
+              href="https://wa.me/6282261742202?text=Halo%2C%20saya%20ingin%20konsultasi%20landing%20page%20booking%20klinik"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-wa"
+              onclick="return trackWaConversion('Halo, saya ingin konsultasi landing page booking klinik.');"
+            >
+              Chat via WhatsApp
+            </a>
+            <a href="#fitur" class="btn-outline-light">Lihat Alur Booking</a>
+          </div>
+          <p class="hero-note">
+            Tulis nama klinik, layanan utama, dan kendala reservasi Anda—saya bantu petakan alurnya.
+          </p>
+        </div>
+
+        <div class="quick-card">
+          <h2>Kirim Ringkasan Kebutuhan Klinik</h2>
+          <p>Isi singkat lalu lanjutkan langsung ke WhatsApp admin.</p>
+          <form onsubmit="return trackWaConversion();">
+            <div class="field">
+              <label for="clinicName">Nama Klinik</label>
+              <input id="clinicName" type="text" placeholder="Contoh: Klinik Pratama Sehat" />
+            </div>
+            <div class="field">
+              <label for="serviceType">Layanan Utama</label>
+              <input id="serviceType" type="text" placeholder="Contoh: Gigi, Umum, MCU, Estetika" />
+            </div>
+            <div class="field">
+              <label for="issueNote">Kendala Reservasi Saat Ini</label>
+              <textarea id="issueNote" rows="2" placeholder="Contoh: Pasien sering tanya jam buka & dokter berulang di WA"></textarea>
+            </div>
+            <button type="submit" class="btn-wa w-full">Lanjut Chat WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="block">
+      <div class="container">
+        <h2 class="section-title">Alur Reservasi Lebih Rapi Sebelum Masuk WhatsApp</h2>
+        <p class="section-sub">
+          Calon pasien tidak lagi mengirim pesan kosong "halo kak" tanpa informasi dasar, sehingga front office klinik lebih cepat menindaklanjuti jadwal.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Pilih Cabang & Poli</h3>
+            <p>Pasien memilih lokasi cabang klinik serta jenis layanan atau poli yang dituju sejak awal halaman.</p>
+          </div>
+          <div class="card">
+            <h3>2. Tentukan Tanggal & Sesi</h3>
+            <p>Form terstruktur membantu pasien mencantumkan hari, rentang waktu kunjungan, dan keluhan singkat.</p>
+          </div>
+          <div class="card">
+            <h3>3. Teruskan ke WhatsApp Admin</h3>
+            <p>Seluruh pilihan pasien tersusun rapi menjadi format pesan WhatsApp siap kirim ke nomor admin klinik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paket" class="block" style="padding-top: 0;">
+      <div class="container">
+        <div class="paket-box">
+          <div>
+            <span class="badge" style="background:#eef4f1;color:#0f5c43;border-color:#cfe0d7;margin-bottom:8px;">Siap Pakai & Cepat</span>
+            <h2 class="section-title" style="margin-bottom:4px;">Paket Landing Page Booking Klinik</h2>
+            <p style="color:var(--text-muted);font-size:0.95rem;">Dirancang ringan, responsif di ponsel, dan mudah diperbarui sesuai kebutuhan operasional klinik.</p>
+            <ul class="paket-list">
+              <li>Desain responsif mobile & desktop</li>
+              <li>Formulir pilihan cabang, poli & jadwal</li>
+              <li>Format pesan WhatsApp otomatis terstruktur</li>
+              <li>Siap pasang domain atau hosting statis</li>
+            </ul>
+          </div>
+          <div>
+            <a
+              href="https://wa.me/6282261742202?text=Halo%2C%20saya%20mau%20tanya%20detail%20paket%20landing%20page%20booking%20klinik"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-wa"
+              onclick="return trackWaConversion('Halo, saya mau tanya detail paket landing page booking klinik.');"
+            >
+              Tanya Detail via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a
+    href="https://wa.me/6282261742202?text=Halo%2C%20saya%20ingin%20konsultasi%20landing%20page%20klinik"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    onclick="return trackWaConversion('Halo, saya ingin konsultasi landing page klinik.');"
+  >
+    Chat WhatsApp
+  </a>
+
+  <footer>
+    <div class="container">
+      © 2026 bugusu • Landing Page Booking System untuk Klinik & Layanan Kesehatan
+    </div>
+  </footer>
+
 </body>
 </html>
