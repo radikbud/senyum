@@ -253,19 +253,53 @@
       color: var(--ink);
     }
 
-    .iframe-wrap {
+    .demo-preview-card {
+      background: var(--surface-alt);
       border: 1px solid var(--line);
       border-radius: 12px;
-      overflow: hidden;
-      background: var(--surface-alt);
+      padding: 22px;
       margin-bottom: 16px;
     }
 
-    .iframe-wrap iframe {
-      display: block;
-      width: 100%;
-      height: 430px;
-      border: 0;
+    .demo-tag {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .demo-preview-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--primary-deep);
+    }
+
+    .demo-preview-card p {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .btn-demo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-demo-link:hover {
+      background: var(--primary-deep);
     }
 
     .fallback-box {
@@ -577,24 +611,31 @@
       <div class="container">
         <h2>Contoh Portofolio: senyumdental.id</h2>
         <p class="section-desc">
-          Lihat pratinjau halaman <strong>senyumdental.id</strong> atau coba simulasi format pesan reservasi ke WhatsApp di samping.
+          Buka halaman contoh <strong>senyumdental.id</strong> di tab baru atau coba simulasi format pesan reservasi ke WhatsApp di samping.
         </p>
 
         <div class="showcase-grid">
           <div class="card">
             <h3>Pratinjau senyumdental.id</h3>
-            <div class="iframe-wrap">
-              <iframe
-                src="https://senyumdental.id"
-                title="Pratinjau contoh portofolio senyumdental.id"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+            <div class="demo-preview-card">
+              <span class="demo-tag">Contoh Portofolio Klinik</span>
+              <h4>senyumdental.id</h4>
+              <p>
+                Halaman contoh alur reservasi pasien klinik gigi sebelum mengirim detail cabang, perawatan, dan sesi ke WhatsApp admin.
+              </p>
+              <a
+                class="btn-demo-link"
+                href="https://senyumdental.id"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka Demo senyumdental.id
+              </a>
             </div>
             <div class="fallback-box">
-              <strong>Jika pratinjau di dalam bingkai tidak muncul:</strong>
+              <strong>Cara mencoba alur reservasi:</strong>
               <ol>
-                <li>Buka <a href="https://senyumdental.id" target="_blank" rel="noopener noreferrer">senyumdental.id</a> langsung di tab baru.</li>
+                <li>Klik <strong>Buka Demo senyumdental.id</strong> untuk membuka situs contoh di tab baru.</li>
                 <li>Gunakan simulator di sebelah kanan untuk menyusun format pesan WhatsApp.</li>
                 <li>Kirimkan kebutuhan klinik Anda ke WhatsApp <strong>082261742202</strong>.</li>
               </ol>
