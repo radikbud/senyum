@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>bugusu — Jasa Pembuatan Landing Page Booking System Klinik</title>
-  <meta name="description" content="Jasa pembuatan landing page booking system untuk klinik dan layanan kesehatan terintegrasi WhatsApp admin klinik." />
-
   <!-- Google tag (gtag.js) - Google Ads AW-18610689427 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18610689427"></script>
   <script>
@@ -14,19 +9,7 @@
     gtag('js', new Date());
     gtag('config', 'AW-18610689427');
 
-    function trackWaConversion(customMessage) {
-      var phone = '6282261742202';
-      var clinicName = document.getElementById('clinicName') ? document.getElementById('clinicName').value.trim() : '';
-      var serviceType = document.getElementById('serviceType') ? document.getElementById('serviceType').value.trim() : '';
-      var issueNote = document.getElementById('issueNote') ? document.getElementById('issueNote').value.trim() : '';
-
-      var messageParts = [customMessage || 'Halo, saya ingin konsultasi landing page booking klinik.'];
-      if (clinicName) messageParts.push('Nama Klinik: ' + clinicName);
-      if (serviceType) messageParts.push('Layanan Utama: ' + serviceType);
-      if (issueNote) messageParts.push('Kendala Reservasi: ' + issueNote);
-
-      var finalUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(messageParts.join('\n'));
-
+    function trackWaConversion() {
       if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
           'send_to': 'AW-18610689427/dHOcCNCUmsQdEJOroqpF',
@@ -34,418 +17,848 @@
           'currency': 'IDR'
         });
       }
-
-      window.open(finalUrl, '_blank', 'noopener,noreferrer');
-      return false;
     }
   </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bugusu — Jasa Pembuatan Landing Page Booking System untuk Klinik & Layanan Kesehatan</title>
+  <meta
+    name="description"
+    content="Jasa pembuatan landing page booking system single-file HTML untuk klinik dan layanan kesehatan. Contoh portofolio senyumdental.id dan format reservasi WhatsApp."
+  />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "bugusu",
+      "description": "Landing page booking system untuk klinik dan layanan kesehatan dengan integrasi WhatsApp.",
+      "telephone": "+6282261742202",
+      "areaServed": "ID"
+    }
+  </script>
   <style>
     :root {
-      --bg-dark: #0f5c43;
-      --bg-dark-2: #0a4632;
-      --bg-light: #f6f8f7;
+      --bg: #f4f7f5;
       --surface: #ffffff;
-      --text-main: #13221c;
-      --text-muted: #52645c;
-      --text-on-dark: #ffffff;
-      --text-on-dark-soft: #d7ece3;
-      --accent: #22c55e;
-      --accent-hover: #16a34a;
-      --border: #dce5e0;
-      --radius: 12px;
-      --shadow: 0 12px 30px rgba(15, 92, 67, 0.12);
+      --surface-warm: #faf9f6;
+      --surface-alt: #eef3f0;
+      --ink: #0f1f1c;
+      --muted: #4b5d58;
+      --line: #dce5e0;
+      --primary: #0f5c52;
+      --primary-deep: #093d37;
+      --mint: #d8f3ec;
+      --mint-ink: #0a4a42;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --radius: 16px;
+      --shadow: 0 10px 30px -12px rgba(15, 31, 28, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-light);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    header.topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header.site-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 20;
     }
-    .topbar-inner {
+
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      min-height: 70px;
       gap: 16px;
     }
+
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
       font-weight: 700;
-      font-size: 1.15rem;
-    }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--bg-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-    }
-    .brand-mark span {
-      width: 4px;
-      height: 14px;
-      border-radius: 2px;
-      background: var(--accent);
-      display: inline-block;
-    }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: #eef4f1;
-      color: var(--bg-dark);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid #d5e2db;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
     }
 
-    section.hero {
-      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
-      color: var(--text-on-dark);
-      padding: 60px 0 68px;
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 92, 82, 0.22);
+      border-radius: 9px;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+
+    .header-note {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--mint-ink);
+      background: var(--mint);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
+
+    .hero {
+      padding: 64px 0 54px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(20, 140, 122, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(21, 128, 61, 0.08), transparent 45%),
+        linear-gradient(155deg, #0b3b35 0%, #125249 58%, #186459 100%);
+      color: #ffffff;
+    }
+
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--text-on-dark);
+      color: #dcfce7;
+      font-weight: 600;
+      font-size: 0.84rem;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
     }
+
     h1 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
+      margin: 0 0 16px;
+      font-size: clamp(1.9rem, 4.1vw, 2.8rem);
       line-height: 1.18;
-      font-weight: 800;
-      margin-bottom: 16px;
+      letter-spacing: -0.025em;
+      max-width: 840px;
+      color: #ffffff;
     }
+
     .hero-lead {
-      font-size: 1.04rem;
-      color: var(--text-on-dark-soft);
-      max-width: 580px;
-      margin-bottom: 24px;
+      margin: 0 0 28px;
+      font-size: 1.06rem;
+      color: #d9ece7;
+      max-width: 720px;
     }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
+
     .btn-wa {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
+      background: #22c55e;
+      color: #052e16;
+      text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
-      padding: 13px 22px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
-    }
-    .btn-wa:hover { background: var(--accent-hover); }
-    .btn-outline-light {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 18px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--text-on-dark);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .hero-note { font-size: 0.9rem; color: var(--text-on-dark-soft); }
-
-    .quick-card {
-      background: var(--surface);
-      color: var(--text-main);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-    .quick-card h2 { font-size: 1.15rem; margin-bottom: 6px; }
-    .quick-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .w-full { width: 100%; }
-
-    section.block { padding: 52px 0; }
-    .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
-    .section-sub { color: var(--text-muted); margin-bottom: 24px; max-width: 720px; }
-
-    .demo-frame-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .demo-frame-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: #eef4f1;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--bg-dark);
-    }
-    .demo-iframe {
-      width: 100%;
-      height: 620px;
+      padding: 13px 24px;
+      border-radius: 11px;
       border: 0;
-      display: block;
-      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.45);
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .btn-wa:hover {
+      background: #4ade80;
+      transform: translateY(-1px);
+    }
+
+    .btn-wa-solid {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.35);
+    }
+
+    .btn-wa-solid:hover {
+      background: var(--wa-hover);
+    }
+
+    .hero .micro-copy {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+      color: #c5dfd8;
+      max-width: 680px;
+    }
+
+    .micro-copy {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    section.block {
+      padding: 56px 0;
+    }
+
+    section.block-alt {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0 0 30px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+      color: var(--ink);
+    }
+
+    .iframe-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      margin-bottom: 16px;
+    }
+
+    .iframe-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 430px;
+      border: 0;
+    }
+
+    .fallback-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 17px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .fallback-box a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fallback-box ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #c5d3cc;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    .form-field select:focus {
+      outline: 2px solid rgba(15, 92, 82, 0.25);
+      border-color: var(--primary);
+    }
+
+    .preview-box {
+      background: #f2f7f5;
+      border: 1px solid #b9d2ca;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .flex-note {
+      margin: 0 0 16px;
+      padding: 11px 14px;
+      background: #eef7f4;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .promise-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .promise-banner {
+      background: linear-gradient(135deg, #0b3b35 0%, #13574d 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .promise-banner .big-promise {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #86efac;
+    }
+
+    .promise-banner p {
+      margin: 0;
+      color: #e2f1ed;
+      font-size: 0.95rem;
+    }
+
+    .benefits-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .benefit-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--primary);
       border-radius: var(--radius);
       padding: 22px;
+      box-shadow: var(--shadow);
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--bg-dark); }
-    .card p { font-size: 0.94rem; color: var(--text-muted); }
 
-    .paket-box {
+    .benefit-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      color: var(--primary-deep);
+    }
+
+    .benefit-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .price-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #f3faf7 0%, #ffffff 42%);
+    }
+
+    .price-tag {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+      margin: 8px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .price-card ul {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .price-card li {
+      margin-bottom: 8px;
+    }
+
+    article.seo-article {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    article.seo-article h3 {
+      margin: 24px 0 8px;
+      font-size: 1.18rem;
+      color: var(--primary-deep);
+    }
+
+    article.seo-article p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    article.seo-article ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    article.seo-article li {
+      margin-bottom: 8px;
+    }
+
+    .cta-panel {
+      background: linear-gradient(135deg, #0d473f 0%, #146358 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 30px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: var(--shadow);
     }
-    .paket-list {
-      list-style: none;
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(200px, 1fr));
-      gap: 8px 24px;
-      font-size: 0.93rem;
-    }
-    .paket-list li::before { content: "✓ "; color: var(--accent-hover); font-weight: 700; }
 
-    .floating-wa {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      background: var(--accent);
+    .cta-panel h2 {
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 12px 18px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(15, 92, 67, 0.28);
     }
-    .floating-wa:hover { background: var(--accent-hover); }
 
-    footer {
+    .cta-panel .micro-copy {
+      color: #d6ebe5;
+    }
+
+    .qris-box {
       background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      max-width: 440px;
+      box-shadow: var(--shadow);
     }
 
-    @media (max-width: 860px) {
-      .hero-grid, .grid-3, .paket-list { grid-template-columns: 1fr; }
-      .demo-iframe { height: 520px; }
+    .qris-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      color: var(--primary-deep);
+    }
+
+    .qris-box p {
+      margin: 0 0 16px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .qris-box img {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    footer.site-footer {
+      background: #0b2925;
+      color: #cfe3dd;
+      padding: 26px 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .showcase-grid,
+      .promise-strip,
+      .benefits-2col,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-note {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark"><span></span><span></span></span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#atas" aria-label="bugusu beranda">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#0f5c52" />
+          <polygon points="11,10 19,10 19,26 11,26" fill="#ffffff" />
+          <rect x="21" y="14" width="5" height="12" rx="2.5" fill="#86efac" />
+        </svg>
         <span>bugusu</span>
       </a>
-      <a href="#paket" class="nav-pill">jasa landing page</a>
+      <div class="header-note">jasa landing page</div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="atas">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">Booking System • Klinik & Layanan Kesehatan • Single-File HTML</span>
-          <h1>Jasa Pembuatan Landing Page Booking System untuk Klinik & Layanan Kesehatan</h1>
-          <p class="hero-lead">
-            Halaman booking sederhana agar calon pasien memilih cabang, layanan, dan jadwal sebelum mengirim pesan ke WhatsApp admin klinik.
-          </p>
-          <div class="cta-row">
-            <a
-              href="https://wa.me/6282261742202?text=Halo%2C%20saya%20ingin%20konsultasi%20landing%20page%20booking%20klinik"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-wa"
-              onclick="return trackWaConversion('Halo, saya ingin konsultasi landing page booking klinik.');"
-            >
-              Chat via WhatsApp
-            </a>
-            <a href="#demo-senyumdental" class="btn-outline-light">Lihat Demo senyumdental.id</a>
-          </div>
-          <p class="hero-note">
-            Tulis nama klinik, layanan utama, dan kendala reservasi Anda—saya bantu petakan alurnya.
-          </p>
-        </div>
-
-        <div class="quick-card">
-          <h2>Kirim Ringkasan Kebutuhan Klinik</h2>
-          <p>Isi singkat lalu lanjutkan langsung ke WhatsApp admin.</p>
-          <form onsubmit="return trackWaConversion();">
-            <div class="field">
-              <label for="clinicName">Nama Klinik</label>
-              <input id="clinicName" type="text" placeholder="Contoh: Senyum Dental / Klinik Pratama" />
-            </div>
-            <div class="field">
-              <label for="serviceType">Layanan Utama</label>
-              <input id="serviceType" type="text" placeholder="Contoh: Gigi, Umum, MCU, Estetika" />
-            </div>
-            <div class="field">
-              <label for="issueNote">Kendala Reservasi Saat Ini</label>
-              <textarea id="issueNote" rows="2" placeholder="Contoh: Pasien sering tanya jadwal & dokter berulang di WA"></textarea>
-            </div>
-            <button type="submit" class="btn-wa w-full">Lanjut Chat WhatsApp</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="demo-senyumdental" class="block">
       <div class="container">
-        <h2 class="section-title">Contoh Halaman Booking Klinik (senyumdental.id)</h2>
-        <p class="section-sub">
-          Pratinjau langsung alur reservasi pasien sebelum diarahkan ke WhatsApp admin klinik.
+        <span class="badge">Booking System • Klinik & Layanan Kesehatan • Single-File HTML</span>
+        <h1>Jasa Pembuatan Landing Page Booking System untuk Klinik & Layanan Kesehatan</h1>
+        <p class="hero-lead">
+          Halaman booking sederhana agar calon pasien memilih cabang, layanan, dan jadwal sebelum mengirim pesan ke WhatsApp admin klinik.
         </p>
-        <div class="demo-frame-wrap">
-          <div class="demo-frame-bar">
-            <span>Demo Interaktif — senyumdental.id</span>
-            <a href="https://senyumdental.id" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
-          </div>
-          <iframe
-            class="demo-iframe"
-            src="https://senyumdental.id"
-            title="Demo Landing Page Booking senyumdental.id"
-            loading="lazy"
-          ></iframe>
-        </div>
+        <a
+          class="btn-wa"
+          href="https://wa.me/6282261742202?text=Halo%20bugusu%2C%20saya%20ingin%20tanya%20landing%20page%20booking%20system%20untuk%20klinik%20kami."
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackWaConversion();"
+        >
+          Chat via WhatsApp
+        </a>
+        <p class="micro-copy">
+          Tulis nama klinik, layanan utama, dan kendala reservasi Anda—saya bantu petakan alurnya.
+        </p>
       </div>
     </section>
 
-    <section id="fitur" class="block" style="padding-top: 0;">
+    <section class="block" id="portofolio">
       <div class="container">
-        <div class="grid-3">
-          <div class="card">
-            <h3>1. Pilih Cabang & Poli</h3>
-            <p>Pasien memilih lokasi cabang klinik serta jenis layanan atau poli yang dituju sejak awal halaman.</p>
-          </div>
-          <div class="card">
-            <h3>2. Tentukan Tanggal & Sesi</h3>
-            <p>Form terstruktur membantu pasien mencantumkan hari, rentang waktu kunjungan, dan keluhan singkat.</p>
-          </div>
-          <div class="card">
-            <h3>3. Teruskan ke WhatsApp Admin</h3>
-            <p>Seluruh pilihan pasien tersusun rapi menjadi format pesan WhatsApp siap kirim ke nomor admin klinik.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <h2>Contoh Portofolio: senyumdental.id</h2>
+        <p class="section-desc">
+          Lihat pratinjau halaman <strong>senyumdental.id</strong> atau coba simulasi format pesan reservasi ke WhatsApp di samping.
+        </p>
 
-    <section id="paket" class="block" style="padding-top: 0;">
-      <div class="container">
-        <div class="paket-box">
-          <div>
-            <span class="badge" style="background:#eef4f1;color:#0f5c43;border-color:#cfe0d7;margin-bottom:8px;">Siap Pakai & Cepat</span>
-            <h2 class="section-title" style="margin-bottom:4px;">Paket Landing Page Booking Klinik</h2>
-            <p style="color:var(--text-muted);font-size:0.95rem;">Dirancang ringan, responsif di ponsel, dan mudah diperbarui sesuai kebutuhan operasional klinik.</p>
-            <ul class="paket-list">
-              <li>Desain responsif mobile & desktop</li>
-              <li>Formulir pilihan cabang, poli & jadwal</li>
-              <li>Format pesan WhatsApp otomatis terstruktur</li>
-              <li>Siap pasang domain atau hosting statis</li>
-            </ul>
+        <div class="showcase-grid">
+          <div class="card">
+            <h3>Pratinjau senyumdental.id</h3>
+            <div class="iframe-wrap">
+              <iframe
+                src="https://senyumdental.id"
+                title="Pratinjau contoh portofolio senyumdental.id"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="fallback-box">
+              <strong>Jika pratinjau di dalam bingkai tidak muncul:</strong>
+              <ol>
+                <li>Buka <a href="https://senyumdental.id" target="_blank" rel="noopener noreferrer">senyumdental.id</a> langsung di tab baru.</li>
+                <li>Gunakan simulator di sebelah kanan untuk menyusun format pesan WhatsApp.</li>
+                <li>Kirimkan kebutuhan klinik Anda ke WhatsApp <strong>082261742202</strong>.</li>
+              </ol>
+            </div>
           </div>
-          <div>
+
+          <div class="card">
+            <h3>Simulator Reservasi WhatsApp</h3>
+            <p class="section-desc" style="margin-bottom: 16px;">
+              Uji pilihan pasien sebelum pesan diteruskan ke WhatsApp.
+            </p>
+
+            <div class="form-field">
+              <label for="cabangSelect">Cabang Klinik</label>
+              <select id="cabangSelect">
+                <option value="Cabang Pondok Kelapa">Cabang Pondok Kelapa</option>
+                <option value="Cabang Rawamangun">Cabang Rawamangun</option>
+                <option value="Cabang Bekasi Barat">Cabang Bekasi Barat</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="layananSelect">Jenis Layanan / Perawatan</label>
+              <select id="layananSelect">
+                <option value="Scaling & Pembersihan Karang Gigi">Scaling & Pembersihan Karang Gigi</option>
+                <option value="Konsultasi & Pemeriksaan Umum">Konsultasi & Pemeriksaan Umum</option>
+                <option value="Perawatan Gigi Anak">Perawatan Gigi Anak</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="sesiSelect">Sesi Kunjungan</label>
+              <select id="sesiSelect">
+                <option value="Pagi (09.00 - 12.00 WIB)">Pagi (09.00 - 12.00 WIB)</option>
+                <option value="Siang (13.00 - 16.30 WIB)">Siang (13.00 - 16.30 WIB)</option>
+                <option value="Sore / Malam (17.00 - 20.30 WIB)">Sore / Malam (17.00 - 20.30 WIB)</option>
+              </select>
+            </div>
+
+            <p class="flex-note">
+              Pilihan cabang, layanan, dan sesi ini hanya contoh—bisa disesuaikan untuk 1 lokasi, multi-cabang, dokter tertentu, atau jadwal harian klinik Anda.
+            </p>
+
+            <div class="preview-box" id="pesanPratinjau"></div>
+
             <a
-              href="https://wa.me/6282261742202?text=Halo%2C%20saya%20mau%20tanya%20detail%20paket%20landing%20page%20booking%20klinik"
+              id="kirimWaBtn"
+              class="btn-wa btn-wa-solid"
+              href="https://wa.me/6282261742202"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-wa"
-              onclick="return trackWaConversion('Halo, saya mau tanya detail paket landing page booking klinik.');"
+              onclick="trackWaConversion();"
             >
-              Tanya Detail via WhatsApp
+              Kirim Simulasi ke WhatsApp
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-alt" id="keunggulan">
+      <div class="container">
+        <h2>Apa yang Anda Dapatkan?</h2>
+        <p class="section-desc">
+          Fokus pada alur reservasi yang jelas untuk pasien dan praktis dijalankan oleh admin klinik.
+        </p>
+
+        <div class="promise-strip">
+          <div class="promise-banner">
+            <div class="big-promise">Waktu Pengerjaan Sehari Jadi</div>
+            <p>Target rampung dalam sehari setelah data layanan, cabang, dan jadwal klinik diterima.</p>
+          </div>
+          <div class="promise-banner">
+            <div class="big-promise">Bebas Revisi Sampai Sempurna</div>
+            <p>Penyesuaian teks, pilihan form, dan tampilan dilakukan sampai pas dengan kebutuhan klinik Anda.</p>
+          </div>
+        </div>
+
+        <div class="benefits-2col">
+          <div class="benefit-item">
+            <h3>Pesan Reservasi Terstruktur di WA</h3>
+            <p>
+              Cabang, jenis tindakan, dan sesi kunjungan sudah terangkum sejak chat pertama masuk ke nomor admin klinik.
+            </p>
+          </div>
+          <div class="benefit-item">
+            <h3>Ringan Dibuka di Ponsel</h3>
+            <p>
+              Menggunakan struktur <em>single-file HTML</em> agar halaman cepat terbuka saat pasien mencari jadwal lewat HP.
+            </p>
+          </div>
+          <div class="benefit-item">
+            <h3>Admin Tidak Perlu Sistem Baru</h3>
+            <p>
+              Reservasi tetap masuk ke WhatsApp yang biasa dipakai staf klinik setiap hari tanpa aplikasi tambahan yang rumit.
+            </p>
+          </div>
+          <div class="benefit-item">
+            <h3>Struktur Konten Ramah Long-Tail Keyword</h3>
+            <p>
+              Disusun dengan topik dan subjudul yang relevan dengan pencarian spesifik layanan, jadwal, dan lokasi klinik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="paket-harga">
+      <div class="container">
+        <h2>Harga Paket</h2>
+        <p class="section-desc">
+          Waktu pengerjaan sehari jadi dan bebas revisi sampai sempurna—langsung lanjutkan detailnya di WhatsApp.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <div>
+              <h3>Landing Page Booking Klinik</h3>
+              <div class="price-tag">Rp2.500.000</div>
+              <ul>
+                <li><strong>Waktu pengerjaan sehari jadi</strong></li>
+                <li><strong>Bebas revisi sampai sempurna</strong></li>
+                <li>Penyesuaian daftar cabang, layanan & sesi ke WhatsApp</li>
+                <li>Struktur konten & <em>long-tail keyword</em> klinik + responsif HP & desktop</li>
+              </ul>
+            </div>
+            <a
+              class="btn-wa btn-wa-solid"
+              href="https://wa.me/6282261742202?text=Halo%20bugusu%2C%20saya%20tertarik%20paket%20Rp2.500.000%20untuk%20klinik%20kami."
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackWaConversion();"
+            >
+              Pesan Paket Rp2.500.000
+            </a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3>Penyesuaian Khusus</h3>
+              <div class="price-tag">Sesuai Kebutuhan</div>
+              <ul>
+                <li><strong>Waktu pengerjaan sehari jadi</strong> & <strong>bebas revisi sampai sempurna</strong></li>
+                <li>Alur pilihan dokter, poli, atau hari praktik khusus</li>
+                <li>Penambahan bagian informasi & FAQ klinik</li>
+              </ul>
+            </div>
+            <a
+              class="btn-wa btn-wa-solid"
+              href="https://wa.me/6282261742202?text=Halo%20bugusu%2C%20saya%20ingin%20diskusi%20penyesuaian%20khusus%20untuk%20klinik%20kami."
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackWaConversion();"
+            >
+              Diskusi Kebutuhan Klinik
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-alt" id="artikel-seo">
+      <div class="container">
+        <article class="seo-article">
+          <h2>Kenapa Klinik Perlu Alur Booking Sebelum Chat ke WhatsApp?</h2>
+          <p>
+            Saat seseorang mencari klinik gigi, dokter umum, atau layanan kesehatan lain, pertanyaannya hampir selalu sama: layanannya ada atau tidak, jadwalnya kapan, dan cabangnya di mana. Kalau halaman hanya menaruh tombol chat kosong, admin akan mengulang pertanyaan yang sama berkali-kali.
+          </p>
+          <p>
+            Di contoh portofolio <strong>senyumdental.id</strong>, pengunjung memilih kebutuhan utamanya lebih dulu sebelum mengirim pesan ke WhatsApp. Hasilnya, admin langsung melihat konteks awal dan bisa mengatur jadwal lebih cepat.
+          </p>
+
+          <h3>Peluang Long-Tail Keyword untuk Klinik</h3>
+          <p>
+            Pencari layanan kesehatan umumnya mengetik frasa yang cukup spesifik sesuai kebutuhan mendesak atau lokasi mereka. Frasa yang lebih terarah membantu menyaring pengunjung yang memang sedang mencari layanan tersebut.
+          </p>
+          <ul>
+            <li><strong>Waktu & jadwal:</strong> jadwal periksa sore/malam, janji temu akhir pekan, atau reservasi sesi tertentu.</li>
+            <li><strong>Jenis tindakan:</strong> pembersihan karang gigi, konsultasi umum, atau pemeriksaan anak.</li>
+            <li><strong>Lokasi cabang:</strong> kemudahan memilih cabang terdekat bila klinik memiliki lebih dari satu titik layanan.</li>
+          </ul>
+
+          <h3>Kepraktisan Single-File HTML</h3>
+          <p>
+            Format <em>single-file HTML</em> ringkas, mudah dipindahkan atau diunggah ulang, dan cepat terbuka di ponsel tanpa ketergantungan plugin berat.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="kontak">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2 style="margin-bottom: 6px;">Siap Rapikan Alur Reservasi Klinik?</h2>
+            <p class="micro-copy" style="margin-top: 0;">
+              Langsung hubungi WhatsApp 082261742202 untuk mencocokkan paket dan alur yang pas dengan klinik Anda.
+            </p>
+          </div>
+          <a
+            class="btn-wa"
+            href="https://wa.me/6282261742202?text=Halo%20bugusu%2C%20saya%20ingin%20mulai%20diskusi%20untuk%20klinik%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="trackWaConversion();"
+          >
+            Hubungi WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-alt" id="pembayaran-qris">
+      <div class="container">
+        <div class="qris-box">
+          <h3>Pembayaran QRIS</h3>
+          <p>Scan kode QRIS di bawah ini untuk pembayaran layanan.</p>
+          <img src="qris.jpeg" alt="Kode QRIS Pembayaran" />
         </div>
       </div>
     </section>
   </main>
 
-  <a
-    href="https://wa.me/6282261742202?text=Halo%2C%20saya%20ingin%20konsultasi%20landing%20page%20klinik"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="floating-wa"
-    onclick="return trackWaConversion('Halo, saya ingin konsultasi landing page klinik.');"
-  >
-    Chat WhatsApp
-  </a>
-
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      © 2026 bugusu • Landing Page Booking System untuk Klinik & Layanan Kesehatan
+      bugusu — Jasa Pembuatan Landing Page Booking System Klinik & Layanan Kesehatan
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const WA_NUMBER = "6282261742202";
+      const cabangSelect = document.getElementById("cabangSelect");
+      const layananSelect = document.getElementById("layananSelect");
+      const sesiSelect = document.getElementById("sesiSelect");
+      const pesanPratinjau = document.getElementById("pesanPratinjau");
+      const kirimWaBtn = document.getElementById("kirimWaBtn");
+
+      function perbaruiPratinjauWa() {
+        try {
+          if (!cabangSelect || !layananSelect || !sesiSelect || !pesanPratinjau || !kirimWaBtn) {
+            return;
+          }
+          const formatPesan =
+            "Halo bugusu, simulasi reservasi klinik:\n" +
+            "• Cabang: " + cabangSelect.value + "\n" +
+            "• Layanan: " + layananSelect.value + "\n" +
+            "• Sesi: " + sesiSelect.value;
+
+          pesanPratinjau.textContent = formatPesan;
+          kirimWaBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(formatPesan);
+        } catch (err) {
+          // Tangani pembaruan pratinjau secara aman
+        }
+      }
+
+      [cabangSelect, layananSelect, sesiSelect].forEach(function (elemen) {
+        if (elemen) {
+          elemen.addEventListener("change", perbaruiPratinjauWa);
+        }
+      });
+
+      perbaruiPratinjauWa();
+    })();
+  </script>
 </body>
 </html>
